@@ -409,6 +409,15 @@ a.card:hover .card__title { color: var(--color-accent-hi); }
 
 .card__meta { margin-top: auto; padding-top: var(--space-2); }
 
+/* one wide card for the current main project: media left, text right.
+   Stacks like a normal card below 860px. */
+.card--wide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.card--wide .card__media { aspect-ratio: auto; min-height: 340px; border-bottom: none; border-right: 1px solid var(--color-border); }
+.card--wide .card__body { padding: var(--space-6); justify-content: center; }
+.card--wide .card__title { font-size: var(--text-2xl); }
+.card__title .label { margin-left: var(--space-2); vertical-align: middle; }
+.card--wide .card__text { -webkit-line-clamp: 5; font-size: var(--text-md); }
+
 /* ---------- chips ---------- */
 
 .chips {
@@ -777,6 +786,12 @@ a.card:hover .card__title { color: var(--color-accent-hi); }
 }
 
 .gallery--renders figure { margin: 0; }
+
+/* development timeline: two screenshots per row, natural heights */
+.gallery--timeline { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; gap: var(--space-5); }
+.gallery--timeline figure { margin: 0; }
+
+.page-hero h1 .label { margin-left: var(--space-2); vertical-align: middle; }
 .gallery--renders figcaption { text-align: center; margin-top: var(--space-2); }
 
 /* one-paragraph summary at the top of a write-up */
@@ -1015,6 +1030,11 @@ a.card:hover .card__title { color: var(--color-accent-hi); }
   .hero { padding-block: var(--space-6); }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .hero__pitch { max-width: none; }
+
+  .card--wide { grid-template-columns: minmax(0, 1fr); }
+  .card--wide .card__media { aspect-ratio: 16 / 9; min-height: 0; border-right: none; border-bottom: 1px solid var(--color-border); }
+  .card--wide .card__body { padding: var(--space-5); }
+  .card--wide .card__title { font-size: var(--text-xl); }
 
   /* links drop to their own scrollable row under the brand */
   .site-nav__inner { flex-wrap: wrap; gap: 0 var(--space-3); }

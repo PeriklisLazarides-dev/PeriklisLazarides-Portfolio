@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: final title ("Space Board Game" is the working title) -->
+  <title>Space Board Game · Periklis Lazarides</title>
+  <meta name="description" content="An online multiplayer, space-themed strategy board game in Unity 6 by Periklis Lazarides: deterministic rules core, procedural board generation, host-authoritative networking and URP rendering. In development.">
+  <meta name="theme-color" content="#0e1014">
+  <link rel="canonical" href="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/SpaceBoardGame.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Space Board Game · Periklis Lazarides">
+  <meta property="og:description" content="Online multiplayer space strategy board game in Unity 6, in development: deterministic rules, procedural boards, host-authoritative netcode.">
+  <meta property="og:url" content="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/SpaceBoardGame.html">
+  <meta property="og:image" content="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/Images/thumbs/space-board-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="Images/gitprofile.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="l-container site-nav__inner">
+      <a class="site-nav__brand" href="index.html">
+        <img src="Images/gitprofile.png" alt="" width="28" height="28">
+        <span>Periklis Lazarides</span>
+      </a>
+      <ul class="site-nav__links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#mods">Mods</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="site-nav__social">
+        <a class="icon-link" href="https://github.com/PeriklisLazarides-dev" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/periklis-lazarides-33a573326/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:periklis.lazarides@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="l-container">
+      <p class="label breadcrumb"><a href="index.html#work">Projects</a> / <span aria-current="page">Space Board Game</span></p>
+      <!-- TODO: final title -->
+      <h1>Space Board Game <span class="label">working title</span></h1>
+      <p class="page-hero__sub">Online multiplayer strategy board game · Unity 6 · in active development</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#technical">Technical highlights</a></li>
+        <li><a href="#progress">Development so far</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#next">What's next</a></li>
+      </ul>
+    </div>
+  </header>
+
+<main id="main" class="l-container prose">
+
+  <figure>
+    <img src="Images/SpaceBoardGame/05-planets-topdown.webp" width="1894" height="946"
+         alt="Top-down view of the current build: textured 3D planets on a hex layout, each with a number token, a big green planet spanning three hexes, shuttle ports around the rim, and the in-game UI with player panels, resource counts and turn buttons.">
+    <figcaption><b>Current build.</b> 3D planets with per-resource materials and outlines, number tokens, shuttle ports on the rim and the in-game UI. The Host / Join panel at the top left is the development network menu.</figcaption>
+  </figure>
+
+  <div class="summary">
+    <span class="label">In short</span>
+    <p>An online multiplayer, space-themed strategy board game in Unity, inspired by classic resource-trading board games, with its own board geometry, resources and rules. It is in active development: online multiplayer works between players on the same network, and Steam integration and a public release are planned.</p>
+  </div>
+
+  <dl class="meta-grid">
+    <div><dt class="label">Role</dt><dd>Game design, art, testing, code review and integration</dd></div>
+    <div><dt class="label">Status</dt><dd>In active development · Steam release planned</dd></div>
+    <div><dt class="label">Engine</dt><dd>Unity 6 (URP)</dd></div>
+    <div><dt class="label">Stack</dt><dd>C# · Netcode for GameObjects · Shader Graph · Blender · Aseprite</dd></div>
+    <!-- TODO: link (trailer / devlog / Steam page). Code is in a private repository: don't link it. -->
+  </dl>
+
+  <h2 id="overview">Overview</h2>
+  <p>Players build out across a board of planets, collect resources when a planet's number is rolled, and trade to expand. The rules take inspiration from classic resource-trading board games, but the board geometry, the resources and the rules are my own.</p>
+  <p>The game is in active development. Online multiplayer works between players on the same network. Steam integration and a public release are planned; the game is not on Steam yet.</p>
+
+  <h2 id="design">Design</h2>
+  <ul>
+    <li><b>Planets on a hex grid.</b> Planets sit on an invisible hex grid. A normal planet takes one hex; <b>big planets span three hexes</b> and produce double.</li>
+    <li><b>Six resources:</b> Metal, Magma, Plasma, Fruit, Ice and <b>Perium</b>, a rare, black-hole-themed resource that only appears on rolls of 2 and 12.</li>
+    <li><b>Building.</b> Players build research stations (settlements), upgrade them to research centres (cities), and connect them with tunnels (roads).</li>
+    <li><b>Trading.</b> 4:1 with the bank, or through <b>shuttle ports</b> on the rim of the board: 3:1 generic ports and 2:1 ports for a specific resource.</li>
+    <li><b>Custom boards.</b> Before a match the host sets up the board: its size, barren spots, big planets, number of ports and more.</li>
+    <li><b>Mouse only.</b> The whole game can be played with just the mouse.</li>
+  </ul>
+
+  <figure>
+    <img src="Images/SpaceBoardGame/04-big-planets-pieces.webp" width="1005" height="604" loading="lazy" decoding="async"
+         alt="Angled view of an earlier build with a large magenta planet spanning three hexes, and tunnels and stations in several player colours.">
+    <figcaption><b>Big planets and player pieces.</b> The large planet with the 9 spans three hexes. Tunnels and research stations take each player's colour.</figcaption>
+  </figure>
+
+  <!-- TODO: image: Images/SpaceBoardGame/host-board-settings.png — the host's board setup screen (size, barren spots, big planets, port count)
+  <figure>
+    <img src="Images/SpaceBoardGame/host-board-settings.png" width="1600" height="900" loading="lazy" decoding="async"
+         alt="The host's board setup screen with options for board size, barren spots, big planets and port count.">
+    <figcaption><b>Board setup.</b> The host customises the board before a match.</figcaption>
+  </figure>
+  -->
+
+  <h2 id="technical">Technical highlights</h2>
+
+  <h3>Deterministic, engine-independent rules core</h3>
+  <p>All game rules live in a plain C# assembly with no Unity references. Every move is an action with a <code>Validate</code> step and an <code>Apply</code> step. The same board, the same seed and the same actions always produce the same game, which makes replays and online play reliable, and lets the rules be tested without the engine.</p>
+
+  <h3>Seeded dice that clients can't predict</h3>
+  <p>Dice rolls come from a seeded SplitMix64 random number generator, so a game can be reproduced exactly. The seed stays secret on the host, so clients can't work out upcoming rolls.</p>
+
+  <h3>Procedural board generation with fairness rules</h3>
+  <p>Number tokens are placed under constraints modelled on the balancing of classic resource-trading board games: no 6 and 8 next to each other, the high-probability numbers spread across the board, and no single resource holding most of them. A backtracking search finds a valid layout, so even large boards generate in milliseconds.</p>
+
+  <h3>Port generator</h3>
+  <p>Shuttle ports are spread evenly around the rim of the board. The generator guarantees at least one port per resource plus a minimum number of generic ports, and keeps a gap between neighbouring ports.</p>
+
+  <h3>Host-authoritative online multiplayer</h3>
+  <p>Networking uses Unity Netcode for GameObjects, with the host as the only authority:</p>
+  <ol>
+    <li>A client sends the action it wants to take.</li>
+    <li>The host validates it and applies it with the rules core.</li>
+    <li>After every action the host sends every player the full game state plus the events that happened.</li>
+  </ol>
+  <p>Because clients always receive the complete state, they can't drift out of sync. Actions, state and events go through a hand-written binary serialiser, and the board itself is sent once, compressed.</p>
+
+  <!-- TODO: image: Images/SpaceBoardGame/multiplayer-two-clients.png — host and client windows side by side during the same turn
+  <figure>
+    <img src="Images/SpaceBoardGame/multiplayer-two-clients.png" width="1600" height="900" loading="lazy" decoding="async"
+         alt="Host and client game windows side by side showing the same board state during a turn.">
+    <figcaption><b>Host and client.</b> Both windows show the same state after the host applies an action.</figcaption>
+  </figure>
+  -->
+
+  <h3>Rendering in URP</h3>
+  <ul>
+    <li>3D planets with per-resource materials and outlines.</li>
+    <li>Emissive flashes with Bloom when a planet's number is rolled.</li>
+    <li>Per-player piece colours set through a <code>MaterialPropertyBlock</code>, so no material copies are created.</li>
+    <li>An option to flatten the planets into board-game tokens.</li>
+    <li>A procedurally generated space skybox.</li>
+  </ul>
+
+  <!-- TODO: image: Images/SpaceBoardGame/roll-flash.gif — a planet flashing with Bloom when its number is rolled
+  <figure>
+    <img src="Images/SpaceBoardGame/roll-flash.gif" width="1280" height="720" loading="lazy" decoding="async"
+         alt="Planets flashing with an emissive glow when their number is rolled.">
+    <figcaption><b>Roll feedback.</b> Planets whose number comes up flash with an emissive Bloom glow.</figcaption>
+  </figure>
+  -->
+
+  <!-- TODO: image: Images/SpaceBoardGame/flat-tokens.png — the same board with planets flattened into board-game tokens
+  <figure>
+    <img src="Images/SpaceBoardGame/flat-tokens.png" width="1600" height="900" loading="lazy" decoding="async"
+         alt="The board with planets flattened into flat board-game tokens.">
+    <figcaption><b>Flat token mode.</b> The planets can be flattened into board-game tokens.</figcaption>
+  </figure>
+  -->
+
+  <h3>Editor tooling</h3>
+  <p>Custom editor tools build parts of the UI, such as the trade panel and the hand bar, and build boards inside the Unity editor, so layouts can be adjusted without entering Play mode.</p>
+
+  <!-- TODO: image: Images/SpaceBoardGame/editor-tools.png — the custom editor tools building a board or the trade panel outside Play mode
+  <figure>
+    <img src="Images/SpaceBoardGame/editor-tools.png" width="1600" height="900" loading="lazy" decoding="async"
+         alt="Custom Unity editor tools generating a board layout outside Play mode.">
+    <figcaption><b>Editor tools.</b> Boards and UI panels are built in the editor without entering Play mode.</figcaption>
+  </figure>
+  -->
+
+  <!-- TODO: image: Images/SpaceBoardGame/trade-panel.png — the trade panel (bank 4:1 and port trades)
+  <figure>
+    <img src="Images/SpaceBoardGame/trade-panel.png" width="1600" height="900" loading="lazy" decoding="async"
+         alt="The trade panel offering a 4:1 bank trade and port trades.">
+    <figcaption><b>Trade panel.</b> Bank and port trades in one panel.</figcaption>
+  </figure>
+  -->
+
+  <h3>Presentation</h3>
+  <p>The dice animation builds suspense with fake-outs, but these only affect the visuals: the rules decide the roll first and the animation lands on that result. When a player builds, the camera moves to focus on the new piece.</p>
+
+  <!-- TODO: image: Images/SpaceBoardGame/dice-roll.gif — the dice animation, including a fake-out, ending on the real roll
+  <figure>
+    <img src="Images/SpaceBoardGame/dice-roll.gif" width="1280" height="720" loading="lazy" decoding="async"
+         alt="The dice animation teasing one result before settling on the actual roll.">
+    <figcaption><b>Dice roll.</b> The fake-outs are visual only; the result is decided before the animation starts.</figcaption>
+  </figure>
+  -->
+
+  <h2 id="progress">Development so far</h2>
+  <p>Screenshots from the prototype to the current build.</p>
+
+  <div class="gallery gallery--timeline">
+    <figure>
+      <img src="Images/SpaceBoardGame/01-prototype-editor.png" width="1242" height="574" loading="lazy" decoding="async"
+           alt="Early prototype in the Unity editor: flat black placeholder tiles with numbers on a hex layout, in the scene view and the game view.">
+      <figcaption><b>1 · Prototype.</b> Placeholder tiles on the hex grid, in the Unity scene and game views.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/SpaceBoardGame/02-coloured-tokens.png" width="717" height="622" loading="lazy" decoding="async"
+           alt="Top-down board of coloured resource tokens with pink tunnels and a station.">
+      <figcaption><b>2 · Resources and pieces.</b> Coloured tokens per resource, with the first tunnels and stations.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/SpaceBoardGame/03-perspective-starfield.png" width="716" height="487" loading="lazy" decoding="async"
+           alt="Angled view of the coloured tokens against a starfield, with glowing outlines.">
+      <figcaption><b>3 · Space backdrop.</b> An angled camera, glowing outlines and a starfield.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/SpaceBoardGame/06-planets-perspective.webp" width="1906" height="952" loading="lazy" decoding="async"
+           alt="Angled view of the current build: textured 3D planets on the board, shuttle ports on the rim, a nebula skybox and the game UI.">
+      <figcaption><b>4 · Planets.</b> The current build from the angled camera, with 3D planets and the space skybox.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="role">My role</h2>
+  <p>I designed the game and its rules, made the art myself (pixel art in Aseprite, models in Blender), and did the testing, code review and integration.</p>
+
+  <h2 id="next">What's next</h2>
+  <p>Steam integration and a public release are planned. Until then, online play works between players on the same network.</p>
+  <!-- TODO: link (trailer / devlog / Steam page) -->
+
+  <p class="back-link"><a class="btn btn--ghost" href="index.html#work">&larr; All projects</a></p>
+</main>
+
+  <footer class="site-footer">
+    <div class="l-container">
+      <p>&copy; 2026 Periklis Lazarides</p>
+      <p><a href="index.html#contact">Contact</a></p>
+    </div>
+  </footer>
+
+  <script src="Scripts.js"></script>
+</body>
+</html>
