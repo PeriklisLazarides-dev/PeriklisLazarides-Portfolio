@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- TODO: final title ("Space Board Game" is the working title) -->
   <title>Space Board Game · Periklis Lazarides</title>
-  <meta name="description" content="An online multiplayer, space-themed strategy board game in Unity 6 by Periklis Lazarides: deterministic rules core, procedural board generation, host-authoritative networking and URP rendering. In development.">
+  <meta name="description" content="An online multiplayer strategy board game for 2–6 players, set in space, built in Unity 6 by Periklis Lazarides: host-authoritative networking with Unity Relay join codes, an engine-independent rules core, sealed-bid black hole auctions and missions.">
   <meta name="theme-color" content="#0e1014">
   <link rel="canonical" href="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/SpaceBoardGame.html">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Space Board Game · Periklis Lazarides">
-  <meta property="og:description" content="Online multiplayer space strategy board game in Unity 6, in development: deterministic rules, procedural boards, host-authoritative netcode.">
+  <meta property="og:description" content="Online multiplayer space strategy board game for 2–6 players in Unity 6: host-authoritative netcode, Relay join codes, hidden information enforced on the host.">
   <meta property="og:url" content="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/SpaceBoardGame.html">
   <meta property="og:image" content="https://periklislazarides-dev.github.io/PeriklisLazarides-Portfolio/Images/thumbs/space-board-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,185 +55,319 @@
       <p class="label breadcrumb"><a href="index.html#work">Projects</a> / <span aria-current="page">Space Board Game</span></p>
       <!-- TODO: final title -->
       <h1>Space Board Game <span class="label">working title</span></h1>
-      <p class="page-hero__sub">Online multiplayer strategy board game · Unity 6 · in active development</p>
+      <p class="page-hero__sub">Online multiplayer strategy board game for 2–6 players · Unity 6 · first playtest in December</p>
+      <ul class="chips hero-chips" aria-label="Technologies">
+        <li class="chip">Unity 6</li><li class="chip">C#</li><li class="chip">Netcode for GameObjects</li><li class="chip">Unity Relay</li><li class="chip">URP</li><li class="chip">Multiplayer</li>
+      </ul>
       <ul class="toc" aria-label="On this page">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#design">Design</a></li>
-        <li><a href="#technical">Technical highlights</a></li>
-        <li><a href="#progress">Development so far</a></li>
-        <li><a href="#role">My role</a></li>
-        <li><a href="#next">What's next</a></li>
+        <li><a href="#gameplay">Gameplay</a></li>
+        <li><a href="#multiplayer">Online multiplayer</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#ui">UI &amp; UX</a></li>
+        <li><a href="#process">Role &amp; process</a></li>
+        <li><a href="#status">Status &amp; timeline</a></li>
       </ul>
     </div>
   </header>
 
 <main id="main" class="l-container prose">
 
+  <!-- TODO: optional hero swap: a full board mid-game in a 4-player online match -->
   <figure>
-    <img src="Images/SpaceBoardGame/05-planets-topdown.webp" width="1894" height="946"
-         alt="Top-down view of the current build: textured 3D planets on a hex layout, each with a number token, a big green planet spanning three hexes, shuttle ports around the rim, and the in-game UI with player panels, resource counts and turn buttons.">
-    <figcaption><b>Current build.</b> 3D planets with per-resource materials and outlines, number tokens, shuttle ports on the rim and the in-game UI. The Host / Join panel at the top left is the development network menu.</figcaption>
+    <img src="Images/SpaceBoardGame/10-six-player-black-hole-greed.webp" width="1919" height="1079"
+         alt="A six-player match in the current build: textured planets on the board with player stations and tunnels, the black hole sitting on a planet at pressure 2, mission holders listed on the right, and a Greed action card above the resource bar.">
+    <figcaption><b>A six-player match, late November 2026.</b> The black hole sits on a planet at pressure 2, the three missions are listed on the right, and a Greed action card waits above the resource bar.</figcaption>
   </figure>
 
   <div class="summary">
     <span class="label">In short</span>
-    <p>An online multiplayer, space-themed strategy board game in Unity, inspired by classic resource-trading board games, with its own board geometry, resources and rules. It is in active development: online multiplayer works between players on the same network, and Steam integration and a public release are planned.</p>
+    <p>An online multiplayer strategy board game for 2–6 players, inspired by classic resource-trading board games and set in space. Players build stations, research centers and tunnels around planets, trade six resources and compete for missions, and every 7 starts a sealed-bid auction for control of a black hole that grows in pressure over the game. It's built in Unity 6 on a host-authoritative network architecture and plays over the internet with join codes. It's feature-complete for its first playtest; balancing and UI polish are ongoing.</p>
   </div>
 
   <dl class="meta-grid">
-    <div><dt class="label">Role</dt><dd>Game design, art, testing, code review and integration</dd></div>
-    <div><dt class="label">Status</dt><dd>In active development · Steam release planned</dd></div>
-    <div><dt class="label">Engine</dt><dd>Unity 6 (URP)</dd></div>
-    <div><dt class="label">Stack</dt><dd>C# · Netcode for GameObjects · Shader Graph · Blender · Aseprite</dd></div>
-    <!-- TODO: link (trailer / devlog / Steam page). Code is in a private repository: don't link it. -->
+    <div><dt class="label">Role</dt><dd>Game designer and project lead</dd></div>
+    <div><dt class="label">Players</dt><dd>2–6, online with join codes</dd></div>
+    <div><dt class="label">Status</dt><dd>Feature-complete for first playtest</dd></div>
+    <div><dt class="label">Engine</dt><dd>Unity 6 (6000.5.8f1), URP</dd></div>
+    <div><dt class="label">Networking</dt><dd>Netcode for GameObjects · Unity Transport (DTLS) · Unity Relay</dd></div>
+    <div><dt class="label">Stack</dt><dd>C# · uGUI + TextMeshPro · Input System · Git</dd></div>
+    <!-- TODO: link (trailer / devlog / Steam page). The repository is private: don't link it. -->
   </dl>
 
   <h2 id="overview">Overview</h2>
-  <p>Players build out across a board of planets, collect resources when a planet's number is rolled, and trade to expand. The rules take inspiration from classic resource-trading board games, but the board geometry, the resources and the rules are my own.</p>
-  <p>The game is in active development. Online multiplayer works between players on the same network. Steam integration and a public release are planned; the game is not on Steam yet.</p>
+  <p>The game started from the structure of classic resource-trading board games and was then moved away from it on purpose: a sixth, rare resource with its own crafting loop, a skill-based auction in place of the robber, randomised missions instead of fixed awards, and action cards built around the game's own systems.</p>
+  <p>It restarted in October 2026 as a Unity 6 URP 3D project, replacing an earlier 2D prototype. The first online vertical slice ran in early November, and internet play, rejoin, autosave, the black hole auction, missions, action cards and 6-player support followed during November. A Steam release is being considered.</p>
 
-  <h2 id="design">Design</h2>
+  <h2 id="gameplay">Gameplay</h2>
+  <p>Two to six players build out across a board of planets, collect resources when a planet's number is rolled, and trade to expand.</p>
+
+  <h3>Generated boards</h3>
+  <p>Planets sit on an invisible hex grid. Some big planets span three hexes, and some cells are left as empty space. Number tokens are placed under fairness rules by a backtracking search that handles large boards in milliseconds, and shuttle ports for trading are spread evenly around the rim. The host customises the board in the lobby, and everyone watches a live preview as it changes.</p>
+
+  <figure>
+    <img src="Images/SpaceBoardGame/11-board-topdown-pieces.webp" width="784" height="744" loading="lazy" decoding="async"
+         alt="Top-down view of a generated board: textured planets with number tokens, a big planet spanning three hexes, stations and tunnels in six player colours, and shuttle ports on the rim.">
+    <figcaption><b>A generated board mid-game.</b> One big planet spans three hexes; pieces are tinted per player, and the white shuttle ports sit on the outer rim.</figcaption>
+  </figure>
+
+  <!-- TODO: image: Images/SpaceBoardGame/lobby-host-settings.png (host settings with the live board preview)
+  <figure>
+    <img src="Images/SpaceBoardGame/lobby-host-settings.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The lobby: host settings next to a live preview of the board.">
+    <figcaption><b>Lobby.</b> Only the host changes the settings; everyone sees the board preview update live.</figcaption>
+  </figure>
+  -->
+
+  <h3>Look</h3>
+  <p>3D planet models with a material per resource. They spin counter-clockwise, big planets more slowly, at adjustable speeds, and can be flattened into board-game discs. Pieces are low-poly and tinted per player.</p>
+
+  <h3>Resources, building and trading</h3>
+  <p>There are six resources, including <b>Perium</b>, a rare resource with its own crafting loop. Players build tunnels, stations and research centers, and trade with the bank, through ports, or with each other.</p>
+
+  <figure>
+    <img src="Images/SpaceBoardGame/08-craft-perium.png" class="fig-md" width="548" height="356" loading="lazy" decoding="async"
+         alt="The Craft Perium panel: five resource icons arranged in a pentagon around the Perium icon, with a Craft Perium button below.">
+    <figcaption><b>Perium crafting.</b> The ingredients light up as you collect them.</figcaption>
+  </figure>
+
+  <h3>The black hole</h3>
+  <p>In place of the usual robber, rolling a 7 starts a sealed-bid auction for control of a black hole that grows in pressure over the game. The winner places it on a planet, and the higher the pressure, the more disruptive it becomes.</p>
+
+  <figure>
+    <img src="Images/SpaceBoardGame/07-black-hole-two-players.webp" width="1140" height="636" loading="lazy" decoding="async"
+         alt="Angled view of a two-player test match after a 7 was rolled: the black hole swirls on a big planet and the pressure readout shows 1.">
+    <figcaption><b>The black hole in play, November 2026.</b> A two-player test just after a 7.</figcaption>
+  </figure>
+
+  <!-- TODO: image: Images/SpaceBoardGame/auction-bid-panel.png (the sealed-bid panel and the reveal)
+  <figure>
+    <img src="Images/SpaceBoardGame/auction-bid-panel.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The sealed-bid auction panel during the reveal.">
+    <figcaption><b>Sealed-bid auction.</b> Secret bids, then the reveal.</figcaption>
+  </figure>
+  -->
+
+  <!-- TODO: image: Images/SpaceBoardGame/black-hole-high-pressure.png (the black hole on a planet at high pressure)
+  <figure>
+    <img src="Images/SpaceBoardGame/black-hole-high-pressure.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The black hole on a planet at high pressure.">
+    <figcaption><b>High pressure.</b> The black hole late in a match.</figcaption>
+  </figure>
+  -->
+
+  <h3>Missions and action cards</h3>
+  <p>Each game draws a random set of missions instead of fixed awards, and players can spend Perium on a shared deck of action cards that bend the game's own systems. Cards stay hidden from other players until they're played.</p>
+
+  <figure>
+    <img src="Images/SpaceBoardGame/12-missions-panel.png" class="fig-md" width="316" height="292" loading="lazy" decoding="async"
+         alt="Mission panel listing three missions, each held by nobody yet.">
+    <figcaption><b>Missions for one match.</b> The holder of each is shown as the game goes on.</figcaption>
+  </figure>
+
+  <!-- TODO: image: Images/SpaceBoardGame/missions-tooltip.png (a mission with its hover tooltip open)
+  <figure>
+    <img src="Images/SpaceBoardGame/missions-tooltip.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="A mission card with its tooltip open, showing each player's progress.">
+    <figcaption><b>Mission progress.</b> Hovering a mission shows how close everyone is.</figcaption>
+  </figure>
+  -->
+
+  <h2 id="multiplayer">Online multiplayer</h2>
+
+  <h3>Host-authoritative by design</h3>
+  <ol>
+    <li>A client sends only the action it wants to take.</li>
+    <li>The host checks it and applies it with the rules core.</li>
+    <li>The host sends back a full state snapshot plus the events that happened.</li>
+  </ol>
+  <p>Clients never run the rules or the dice, so they can't drift out of sync.</p>
+
+  <h3>Hand-written binary codec</h3>
+  <p>Actions, state and events go through a hand-written binary codec. There's no reflection, the bytes are the same on every machine, and an unknown message fails with a clear error.</p>
+
+  <h3>Hidden information, enforced on the host</h3>
   <ul>
-    <li><b>Planets on a hex grid.</b> Planets sit on an invisible hex grid. A normal planet takes one hex; <b>big planets span three hexes</b> and produce double.</li>
-    <li><b>Six resources:</b> Metal, Magma, Plasma, Fruit, Ice and <b>Perium</b>, a rare, black-hole-themed resource that only appears on rolls of 2 and 12.</li>
-    <li><b>Building.</b> Players build research stations (settlements), upgrade them to research centres (cities), and connect them with tunnels (roads).</li>
-    <li><b>Trading.</b> 4:1 with the bank, or through <b>shuttle ports</b> on the rim of the board: 3:1 generic ports and 2:1 ports for a specific resource.</li>
-    <li><b>Custom boards.</b> Before a match the host sets up the board: its size, barren spots, big planets, number of ports and more.</li>
-    <li><b>Mouse only.</b> The whole game can be played with just the mouse.</li>
+    <li>Each player gets their own snapshot: their own cards, and only counts for everyone else's.</li>
+    <li>The deck's contents, sealed bids, unrevealed missions and the RNG state are never sent to anyone.</li>
   </ul>
 
+  <h3>Internet play with Unity Relay</h3>
+  <ul>
+    <li>The host gets a short <b>join code</b>, so no port forwarding is needed.</li>
+    <li>Connections are encrypted with DTLS, and an invalid code shows a friendly error.</li>
+    <li><b>Lobby:</b> players join first and watch the board preview; only the host changes settings and presses Start.</li>
+    <li><b>Reliable start:</b> a start-confirmation handshake with automatic resends, so a lost packet never leaves a player stuck in the lobby.</li>
+  </ul>
+
+  <!-- TODO: image: Images/SpaceBoardGame/join-code.png — the join-code screen
   <figure>
-    <img src="Images/SpaceBoardGame/04-big-planets-pieces.webp" width="1005" height="604" loading="lazy" decoding="async"
-         alt="Angled view of an earlier build with a large magenta planet spanning three hexes, and tunnels and stations in several player colours.">
-    <figcaption><b>Big planets and player pieces.</b> The large planet with the 9 spans three hexes. Tunnels and research stations take each player's colour.</figcaption>
-  </figure>
-
-  <!-- TODO: image: Images/SpaceBoardGame/host-board-settings.png — the host's board setup screen (size, barren spots, big planets, port count)
-  <figure>
-    <img src="Images/SpaceBoardGame/host-board-settings.png" width="1600" height="900" loading="lazy" decoding="async"
-         alt="The host's board setup screen with options for board size, barren spots, big planets and port count.">
-    <figcaption><b>Board setup.</b> The host customises the board before a match.</figcaption>
-  </figure>
-  -->
-
-  <h2 id="technical">Technical highlights</h2>
-
-  <h3>Deterministic, engine-independent rules core</h3>
-  <p>All game rules live in a plain C# assembly with no Unity references. Every move is an action with a <code>Validate</code> step and an <code>Apply</code> step. The same board, the same seed and the same actions always produce the same game, which makes replays and online play reliable, and lets the rules be tested without the engine.</p>
-
-  <h3>Seeded dice that clients can't predict</h3>
-  <p>Dice rolls come from a seeded SplitMix64 random number generator, so a game can be reproduced exactly. The seed stays secret on the host, so clients can't work out upcoming rolls.</p>
-
-  <h3>Procedural board generation with fairness rules</h3>
-  <p>Number tokens are placed under constraints modelled on the balancing of classic resource-trading board games: no 6 and 8 next to each other, the high-probability numbers spread across the board, and no single resource holding most of them. A backtracking search finds a valid layout, so even large boards generate in milliseconds.</p>
-
-  <h3>Port generator</h3>
-  <p>Shuttle ports are spread evenly around the rim of the board. The generator guarantees at least one port per resource plus a minimum number of generic ports, and keeps a gap between neighbouring ports.</p>
-
-  <h3>Host-authoritative online multiplayer</h3>
-  <p>Networking uses Unity Netcode for GameObjects, with the host as the only authority:</p>
-  <ol>
-    <li>A client sends the action it wants to take.</li>
-    <li>The host validates it and applies it with the rules core.</li>
-    <li>After every action the host sends every player the full game state plus the events that happened.</li>
-  </ol>
-  <p>Because clients always receive the complete state, they can't drift out of sync. Actions, state and events go through a hand-written binary serialiser, and the board itself is sent once, compressed.</p>
-
-  <!-- TODO: image: Images/SpaceBoardGame/multiplayer-two-clients.png — host and client windows side by side during the same turn
-  <figure>
-    <img src="Images/SpaceBoardGame/multiplayer-two-clients.png" width="1600" height="900" loading="lazy" decoding="async"
-         alt="Host and client game windows side by side showing the same board state during a turn.">
-    <figcaption><b>Host and client.</b> Both windows show the same state after the host applies an action.</figcaption>
+    <img src="Images/SpaceBoardGame/join-code.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The host's lobby showing a short Relay join code.">
+    <figcaption><b>Join codes.</b> Unity Relay connects players over the internet without port forwarding.</figcaption>
   </figure>
   -->
+
+  <h3>A VPN bug from playtesting</h3>
+  <p>A playtester on a VPN couldn't join. The cause was an MTU problem: packets were larger than the VPN tunnel allowed. A custom network driver that caps packets at 1,200 bytes fixed it.</p>
+
+  <h3>Rejoin, autosave and resume</h3>
+  <ul>
+    <li><b>Rejoin:</b> each PC has a persistent player ID. A player who disconnects keeps their seat and is marked away, the host auto-plays their turns after a timeout, and they get their seat back when they reconnect.</li>
+    <li><b>Autosave:</b> the host saves the match after every action. If the host crashes, they can resume from the lobby and every player gets their own seat back.</li>
+    <li><b>Versioned saves:</b> old save formats are refused instead of misread.</li>
+  </ul>
+
+  <h2 id="architecture">Architecture</h2>
+
+  <h3>Engine-independent rules core</h3>
+  <p>All game rules live in a pure C# assembly with no UnityEngine references. Every move is an action with <code>Validate</code> and <code>Apply</code>, which report events; the Unity layer only renders state and turns input into actions.</p>
+  <ul>
+    <li><b>Testable:</b> the rules were checked with scripted headless simulations outside Unity. For example, 2,000 simulated auctions confirmed the auction maths behaved as designed.</li>
+    <li><b>Deterministic:</b> the same board, seed and actions always give the same game.</li>
+  </ul>
+
+  <h3>Seeded RNG</h3>
+  <p>Dice and random picks use SplitMix64 with a single 64-bit state, so a save stores the dice exactly. Random picks use rejection sampling, so every outcome is exactly equally likely.</p>
+
+  <h3>Clean separation</h3>
+  <p>The rules core, the network layer (session, codec, Relay link) and the views (HUD, panels, board, pieces) are separate. Swapping Relay for Steam networking later only touches one file.</p>
 
   <h3>Rendering in URP</h3>
   <ul>
-    <li>3D planets with per-resource materials and outlines.</li>
+    <li>Per-resource planet materials with outlines.</li>
     <li>Emissive flashes with Bloom when a planet's number is rolled.</li>
-    <li>Per-player piece colours set through a <code>MaterialPropertyBlock</code>, so no material copies are created.</li>
-    <li>An option to flatten the planets into board-game tokens.</li>
+    <li>Per-player piece colours through a <code>MaterialPropertyBlock</code>, so no material copies are made.</li>
     <li>A procedurally generated space skybox.</li>
   </ul>
 
-  <!-- TODO: image: Images/SpaceBoardGame/roll-flash.gif — a planet flashing with Bloom when its number is rolled
+  <h3>Tooling for development and balance</h3>
+  <ul>
+    <li><b>Editor generators:</b> most UI panels have a "Build … In Scene" generator that creates the panel with placeholder art, fills in the component's references, and never overwrites manual edits.</li>
+    <li><b>Test tools:</b> force the next roll or a specific 7, set the black hole's pressure live, and debug keys to give Perium and buy or play any card.</li>
+    <li><b>Match statistics:</b> the host writes a report for every match with every resource gained and lost by source (rolls, trades, bank, bids, steals, cards, crafting), the dice distribution against the expected one, and the cards played. That report drove the resource recipe rebalance.</li>
+  </ul>
+
+  <h2 id="ui">UI &amp; UX</h2>
+  <p>The whole game is playable with just the mouse.</p>
+  <ul>
+    <li><b>Card hand:</b> cards sit as name strips above the resource bar and hover up to full size. You drag a card to the centre to play it, and a newly bought card is revealed big in the middle.</li>
+    <li><b>Target picker:</b> player buttons in each player's colour, with reasons shown for any that can't be picked. Cards that target a planet use on-board picking, where valid planets grow under the cursor.</li>
+    <li><b>Played-card banner:</b> every played card is shown to all players, then waits at the top of the screen for the rest of that turn; clicking it shows it again.</li>
+    <li><b>Resource popups:</b> "+2 / −1" lines with icons next to each player's card for every gain and loss. They're computed by comparing state, so nothing is missed.</li>
+    <li><b>Panels:</b> a dice statistics chart, a building-costs panel that fades the icons you're missing, mission cards with hover tooltips showing everyone's progress, and a sealed-bid panel with a discard step and a reveal.</li>
+    <li><b>Feedback:</b> a roll display whose punch colour depends on how rare the number is, a turn banner that zooms in when your turn starts, a resource bar tinted in your colour, and a red resource count when you're holding too many cards.</li>
+  </ul>
+
   <figure>
-    <img src="Images/SpaceBoardGame/roll-flash.gif" width="1280" height="720" loading="lazy" decoding="async"
-         alt="Planets flashing with an emissive glow when their number is rolled.">
-    <figcaption><b>Roll feedback.</b> Planets whose number comes up flash with an emissive Bloom glow.</figcaption>
+    <img src="Images/SpaceBoardGame/13-card-hand-bar.png" width="940" height="216" loading="lazy" decoding="async"
+         alt="The bottom of the screen: a Greed card as a name strip above the resource bar, which is outlined in the player's green colour, with counts for the six resources.">
+    <figcaption><b>Card hand and resource bar.</b> A Greed card waits as a name strip above the resource bar, which is tinted in this player's colour.</figcaption>
+  </figure>
+
+  <!-- TODO: image: Images/SpaceBoardGame/card-hand.gif — hover expand and drag-to-play (convert to a short MP4 loop if large)
+  <figure>
+    <img src="Images/SpaceBoardGame/card-hand.gif" width="1280" height="720" loading="lazy" decoding="async"
+         alt="A card expanding on hover and being dragged to the centre of the screen to play it.">
+    <figcaption><b>Playing a card.</b> Hover to expand, drag to the centre to play.</figcaption>
   </figure>
   -->
 
-  <!-- TODO: image: Images/SpaceBoardGame/flat-tokens.png — the same board with planets flattened into board-game tokens
+  <!-- TODO: image: Images/SpaceBoardGame/target-picker.png — the target picker with player-coloured buttons
   <figure>
-    <img src="Images/SpaceBoardGame/flat-tokens.png" width="1600" height="900" loading="lazy" decoding="async"
-         alt="The board with planets flattened into flat board-game tokens.">
-    <figcaption><b>Flat token mode.</b> The planets can be flattened into board-game tokens.</figcaption>
+    <img src="Images/SpaceBoardGame/target-picker.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The target picker with buttons in each player's colour and reasons shown for players who can't be picked.">
+    <figcaption><b>Target picker.</b> Players who can't be picked show why.</figcaption>
   </figure>
   -->
 
-  <h3>Editor tooling</h3>
-  <p>Custom editor tools build parts of the UI, such as the trade panel and the hand bar, and build boards inside the Unity editor, so layouts can be adjusted without entering Play mode.</p>
-
-  <!-- TODO: image: Images/SpaceBoardGame/editor-tools.png — the custom editor tools building a board or the trade panel outside Play mode
+  <!-- TODO: image: Images/SpaceBoardGame/played-card-banner.png — the played-card banner at the top of the screen
   <figure>
-    <img src="Images/SpaceBoardGame/editor-tools.png" width="1600" height="900" loading="lazy" decoding="async"
-         alt="Custom Unity editor tools generating a board layout outside Play mode.">
-    <figcaption><b>Editor tools.</b> Boards and UI panels are built in the editor without entering Play mode.</figcaption>
+    <img src="Images/SpaceBoardGame/played-card-banner.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="A played card shown in a banner at the top of the screen.">
+    <figcaption><b>Played-card banner.</b> Stays up for the rest of the turn; click to see the card again.</figcaption>
   </figure>
   -->
 
-  <!-- TODO: image: Images/SpaceBoardGame/trade-panel.png — the trade panel (bank 4:1 and port trades)
+  <!-- TODO: image: Images/SpaceBoardGame/dice-stats-building-costs.png — the dice statistics chart and building-costs panel
   <figure>
-    <img src="Images/SpaceBoardGame/trade-panel.png" width="1600" height="900" loading="lazy" decoding="async"
-         alt="The trade panel offering a 4:1 bank trade and port trades.">
-    <figcaption><b>Trade panel.</b> Bank and port trades in one panel.</figcaption>
+    <img src="Images/SpaceBoardGame/dice-stats-building-costs.png" width="1920" height="1080" loading="lazy" decoding="async"
+         alt="The dice statistics chart next to the building-costs panel with missing resources faded.">
+    <figcaption><b>Dice statistics and building costs.</b></figcaption>
   </figure>
   -->
 
-  <h3>Presentation</h3>
-  <p>The dice animation builds suspense with fake-outs, but these only affect the visuals: the rules decide the roll first and the animation lands on that result. When a player builds, the camera moves to focus on the new piece.</p>
+  <!-- TODO: video: Images/video/space-board-game-gameplay.mp4 — 30–60 s: a turn, a trade, a 7 auction and a card being played -->
 
-  <!-- TODO: image: Images/SpaceBoardGame/dice-roll.gif — the dice animation, including a fake-out, ending on the real roll
-  <figure>
-    <img src="Images/SpaceBoardGame/dice-roll.gif" width="1280" height="720" loading="lazy" decoding="async"
-         alt="The dice animation teasing one result before settling on the actual roll.">
-    <figcaption><b>Dice roll.</b> The fake-outs are visual only; the result is decided before the animation starts.</figcaption>
-  </figure>
-  -->
+  <h2 id="process">Role &amp; process</h2>
 
-  <h2 id="progress">Development so far</h2>
-  <p>Screenshots from the prototype to the current build.</p>
+  <h3>My role</h3>
+  <p>I'm the game designer and project lead. I set the vision and all the game rules and balance decisions, built the Unity scenes, UI layouts, 3D planet and piece models, materials and visual effects, ran the playtests and network testing with friends, and reviewed every script.</p>
+
+  <h3>Balance as an ongoing loop</h3>
+  <ul>
+    <li>Match statistics showed one resource was undervalued, so the building recipes were rebalanced.</li>
+    <li>An action card that was too strong early on is now held back until later in the game.</li>
+    <li>Production of the rare resource is capped.</li>
+    <li>The penalty for hoarding cards was redesigned around risk instead of a flat loss.</li>
+  </ul>
+
+  <h3>Its own identity</h3>
+  <p>The names, theme, art and rules are original, and the game avoids the trademarks and trade dress of the board games that inspired it.</p>
+
+  <h2 id="status">Status &amp; timeline</h2>
+  <p><b>Current state:</b> feature-complete for the first playtest; balancing and UI polish are ongoing.</p>
+
+  <div class="table-wrap">
+    <table class="data-table data-table--text">
+      <thead><tr><th scope="col">When</th><th scope="col">Milestone</th></tr></thead>
+      <tbody>
+        <tr><td>Oct 2026</td><td>Restarted as a Unity 6 URP 3D project (from an earlier 2D prototype); board generator and rules core</td></tr>
+        <tr><td>Early Nov 2026</td><td>First online vertical slice working; player trading; lobby</td></tr>
+        <tr><td>Nov 2026</td><td>Internet play via Unity Relay, rejoin and autosave/resume, sealed-bid black hole, missions, Perium action cards, 6-player support</td></tr>
+        <tr><td>18 Dec 2026</td><td>Planned: feature freeze</td></tr>
+        <tr><td>20 Dec 2026</td><td>Planned: build handed to friends for the first playtest</td></tr>
+        <tr><td>31 Dec 2026</td><td>Planned: MVP review</td></tr>
+        <tr><td>Later</td><td>Final art and music, menus and guides; a Steam release is being considered</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Development so far</h3>
+  <p>Screenshots in the order they were taken, from the restarted project to the current build.</p>
 
   <div class="gallery gallery--timeline">
     <figure>
       <img src="Images/SpaceBoardGame/01-prototype-editor.png" width="1242" height="574" loading="lazy" decoding="async"
-           alt="Early prototype in the Unity editor: flat black placeholder tiles with numbers on a hex layout, in the scene view and the game view.">
-      <figcaption><b>1 · Prototype.</b> Placeholder tiles on the hex grid, in the Unity scene and game views.</figcaption>
+           alt="Early build in the Unity editor: flat black placeholder tiles with numbers on a hex layout, in the scene view and the game view.">
+      <figcaption><b>October · Board generator.</b> Placeholder tiles on the hex grid, in the Unity scene and game views.</figcaption>
     </figure>
     <figure>
       <img src="Images/SpaceBoardGame/02-coloured-tokens.png" width="717" height="622" loading="lazy" decoding="async"
            alt="Top-down board of coloured resource tokens with pink tunnels and a station.">
-      <figcaption><b>2 · Resources and pieces.</b> Coloured tokens per resource, with the first tunnels and stations.</figcaption>
+      <figcaption><b>October · Resources and pieces.</b> Coloured tokens per resource, with the first tunnels and stations.</figcaption>
     </figure>
     <figure>
       <img src="Images/SpaceBoardGame/03-perspective-starfield.png" width="716" height="487" loading="lazy" decoding="async"
            alt="Angled view of the coloured tokens against a starfield, with glowing outlines.">
-      <figcaption><b>3 · Space backdrop.</b> An angled camera, glowing outlines and a starfield.</figcaption>
+      <figcaption><b>October · Space backdrop.</b> An angled camera, glowing outlines and a starfield.</figcaption>
     </figure>
     <figure>
-      <img src="Images/SpaceBoardGame/06-planets-perspective.webp" width="1906" height="952" loading="lazy" decoding="async"
-           alt="Angled view of the current build: textured 3D planets on the board, shuttle ports on the rim, a nebula skybox and the game UI.">
-      <figcaption><b>4 · Planets.</b> The current build from the angled camera, with 3D planets and the space skybox.</figcaption>
+      <img src="Images/SpaceBoardGame/04-big-planets-pieces.webp" width="1005" height="604" loading="lazy" decoding="async"
+           alt="Angled view with a large magenta planet spanning three hexes, and tunnels and stations in several player colours.">
+      <figcaption><b>October · Big planets.</b> A planet spanning three hexes, and pieces in each player's colour.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/SpaceBoardGame/05-planets-topdown.webp" width="1894" height="946" loading="lazy" decoding="async"
+           alt="Top-down view with textured 3D planets, shuttle ports on the rim, four player panels and a Host / Join menu with an IP address.">
+      <figcaption><b>Early November · First online slice.</b> 3D planets and the first networked build, joined by IP address before Relay join codes.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/SpaceBoardGame/09-six-player-match.webp" width="1919" height="1079" loading="lazy" decoding="async"
+           alt="A six-player match: six player panels on the left, three missions on the right, the board in the centre and the Stats and Recipe buttons at the bottom left.">
+      <figcaption><b>Late November · Six players.</b> Six-player support, the three-mission system, Perium cards and the Stats and Recipe panels.</figcaption>
     </figure>
   </div>
-
-  <h2 id="role">My role</h2>
-  <p>I designed the game and its rules, made the art myself (pixel art in Aseprite, models in Blender), and did the testing, code review and integration.</p>
-
-  <h2 id="next">What's next</h2>
-  <p>Steam integration and a public release are planned. Until then, online play works between players on the same network.</p>
-  <!-- TODO: link (trailer / devlog / Steam page) -->
 
   <p class="back-link"><a class="btn btn--ghost" href="index.html#work">&larr; All projects</a></p>
 </main>

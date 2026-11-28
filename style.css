@@ -412,7 +412,10 @@ a.card:hover .card__title { color: var(--color-accent-hi); }
 /* one wide card for the current main project: media left, text right.
    Stacks like a normal card below 860px. */
 .card--wide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.card--wide .card__media { aspect-ratio: auto; min-height: 340px; border-bottom: none; border-right: 1px solid var(--color-border); }
+/* 16:9 media box so a full game screenshot shows uncropped; if the text column
+   is ever taller, the image just fills the extra height */
+.card--wide .card__media { aspect-ratio: 16 / 9; border-bottom: none; border-right: 1px solid var(--color-border); }
+.card--wide .card__media img { position: absolute; inset: 0; }
 .card--wide .card__body { padding: var(--space-6); justify-content: center; }
 .card--wide .card__title { font-size: var(--text-2xl); }
 .card__title .label { margin-left: var(--space-2); vertical-align: middle; }
@@ -894,6 +897,13 @@ a.card:hover .card__title { color: var(--color-accent-hi); }
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
+
+/* tables of prose (rules, timelines): left-aligned, wrapping, sans text */
+.data-table--text th, .data-table--text td { text-align: left; white-space: normal; vertical-align: top; }
+.data-table--text td { font-family: var(--font-sans); }
+.data-table--text td:first-child { white-space: nowrap; font-weight: 600; }
+
+.hero-chips { margin-top: var(--space-4); }
 
 /* code excerpts */
 .prose pre {
